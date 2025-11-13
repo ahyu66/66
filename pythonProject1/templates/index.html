@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>校园失物招领系统</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .header { background: #2c3e50; color: white; padding: 20px; border-radius: 5px; }
+        .nav { margin: 20px 0; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #3498db; }
+        .item { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .claimed { background-color: #f8f9fa; color: #6c757d; }
+        form { margin: 10px 0; }
+        input, textarea, button { padding: 8px; margin: 5px 0; }
+        button { background: #3498db; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>校园失物招领系统</h1>
+        <p>帮助找回丢失的物品</p>
+    </div>
+
+    <div class="nav">
+        <a href="/">首页</a>
+        <a href="/add">发布失物</a>
+        <a href="/search">查找失物</a>
+    </div>
+
+    <h2>未认领物品</h2>
+
+    {% if items %}
+        {% for item in items %}
+        <div class="item {% if item.status == '已认领' %}claimed{% endif %}">
+            <h3>{{ item.name }}</h3>
+            <p><strong>地点:</strong> {{ item.location }} | <strong>日期:</strong> {{ item.date }}</p>
+            {% if item.description %}
+            <p><strong>描述:</strong> {{ item.description }}</p>
+            {% endif %}
+            {% if item.contact %}
+            <p><strong>联系方式:</strong> {{ item.contact }}</p>
+            {% endif %}
+            <p><strong>状态:</strong> {{ item.status }}</p>
+            <p><strong>发布时间:</strong> {{ item.create_time }}</p>
+
+            <!-- 修改这部分 -->
+            {% if item.status != '已认领' %}
+                <form action="/claim/{{ item.id }}" method="POST">
+                <input type="text" name="claimer" placeholder="请输入您的姓名" required>
+            <button type="submit">认领此物品</button>
+            </form>
+            {% else %}
+            <p><strong>认领人:</strong> {{ item.claimer }} | <strong>认领时间:</strong> {{ item.claim_time }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>暂无未认领物品</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>发布失物 - 校园失物招领系统</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .nav { margin: 20px 0; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #3498db; }
+        form { margin: 20px 0; }
+        label { display: block; margin: 10px 0 5px; font-weight: bold; }
+        input, textarea, button { width: 100%; padding: 8px; margin: 5px 0; }
+        button { background: #27ae60; color: white; border: none; padding: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">首页</a>
+        <a href="/add">发布失物</a>
+        <a href="/search">查找失物</a>
+    </div>
+
+    <h1>发布失物信息</h1>
+
+    <form method="POST">
+        <label for="name">物品名称:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="location">拾获地点:</label>
+        <input type="text" id="location" name="location" required>
+
+        <label for="date">拾获日期:</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="contact">联系方式:</label>
+        <input type="text" id="contact" name="contact" placeholder="电话或微信">
+
+        <label for="description">物品描述:</label>
+        <textarea id="description" name="description" rows="4" placeholder="详细描述物品特征"></textarea>
+
+        <button type="submit">发布失物信息</button>
+    </form>
+</body>
+</html>
